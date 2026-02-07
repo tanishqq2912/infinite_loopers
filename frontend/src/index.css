@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0a1628 0%, #0d1b2a 50%, #1b263b 100%);
+  color: #e0f7ff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism utility classes */
+.glass {
+  background: rgba(13, 27, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 217, 255, 0.1);
+}
+
+.glass-strong {
+  background: rgba(13, 27, 42, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 217, 255, 0.2);
+}
+
+/* Bioluminescent glow effects */
+.bio-glow {
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.5),
+              0 0 40px rgba(0, 217, 255, 0.3),
+              inset 0 0 20px rgba(0, 217, 255, 0.1);
+}
+
+.bio-glow-red {
+  box-shadow: 0 0 20px rgba(255, 0, 110, 0.7),
+              0 0 40px rgba(255, 0, 110, 0.5),
+              inset 0 0 20px rgba(255, 0, 110, 0.2);
+  animation: pulse-red 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(255, 0, 110, 0.7),
+                0 0 40px rgba(255, 0, 110, 0.5);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(255, 0, 110, 1),
+                0 0 60px rgba(255, 0, 110, 0.8);
+  }
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(13, 27, 42, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 217, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 217, 255, 0.5);
+}
+
+/* Underwater bubble animation */
+@keyframes bubble-float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100vh) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.bubble {
+  position: fixed;
+  bottom: -100px;
+  background: radial-gradient(circle at 30% 30%, rgba(0, 217, 255, 0.3), rgba(0, 217, 255, 0.05));
+  border-radius: 50%;
+  pointer-events: none;
+  animation: bubble-float linear infinite;
+}
